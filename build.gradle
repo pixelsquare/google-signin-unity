@@ -18,12 +18,15 @@
 import groovy.io.FileType
 
 buildscript {
+    ext {
+        agp_version = '8.1.4'
+    }
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.1.4'
+        classpath "com.android.tools.build:gradle:$agp_version"
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -33,7 +36,7 @@ buildscript {
 allprojects {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 }
 
@@ -375,3 +378,9 @@ task build_all() {
         dependsOn ':native-googlesignin:uploadArchives', copy_jarresolver, package_plugin, package_sample
 }
 
+/*
+ * Only builds the module google sign in
+ */
+task build_native_only() {
+    dependsOn ':native-googlesignin:assembleRelease'
+}

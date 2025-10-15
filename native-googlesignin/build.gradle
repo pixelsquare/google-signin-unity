@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 apply plugin: 'com.android.library'
-apply plugin: 'maven'
+//apply plugin: 'maven'
 
 group "com.google.signin"
 
@@ -32,15 +32,17 @@ if (project.hasProperty("uploadDir")) {
 project.ext.baseName = "google-signin-support"
 
 android {
-    compileSdkVersion 26
+    namespace "com.google.nativelib.googlesignin"
+    compileSdkVersion 30
     defaultConfig {
-        minSdkVersion 14
+        minSdkVersion 22
         targetSdkVersion 26
         versionName project.version
         archivesBaseName = project.ext.baseName
         externalNativeBuild {
             cmake {
                 cppFlags "-std=c++11", "-Wall"
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
             }
         }
         ndk {
@@ -96,20 +98,20 @@ task renameLibrary() {
   }
 }
 
-uploadArchives {
-  dependsOn renameLibrary
-  repositories {
-    mavenDeployer {
-      repository(url: uri(project.ext.uploadDir))
-
-      // Remove the dependencies from the pom file to simplify the
-      // the resolution process.
-      pom.whenConfigured {
-        p -> p.dependencies = []
-      }
-    }
-  }
-}
+//uploadArchives {
+//  dependsOn renameLibrary
+//  repositories {
+//    mavenDeployer {
+//      repository(url: uri(project.ext.uploadDir))
+//
+//      // Remove the dependencies from the pom file to simplify the
+//      // the resolution process.
+//      pom.whenConfigured {
+//        p -> p.dependencies = []
+//      }
+//    }
+//  }
+//}
 
 dependencies {
         api "com.google.android.gms:play-services-auth:16.0.0"
